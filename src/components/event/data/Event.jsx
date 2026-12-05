@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 import { useEventStore } from "@/lib/store/event/eventStore";
 import { useRouter } from "next/navigation";
@@ -8,6 +9,7 @@ import {
   ClockCircleOutlined,
   CloseCircleOutlined,
   EnvironmentOutlined,
+  StarOutlined,
 } from "@ant-design/icons";
 import { Tag } from "antd";
 import DataTable from "@/components/common/DataTable";
@@ -79,7 +81,7 @@ export default function EventContent() {
       render: (value, record) => (
         <div className="sw-table-primary-cell">
           <div className="sw-table-primary-icon">
-            <CalendarOutlined />
+            <StarOutlined />
           </div>
 
           <div>
@@ -123,7 +125,6 @@ export default function EventContent() {
         </span>
       ),
     },
-
     {
       title: "Venue",
       dataIndex: "venue_type_name",
@@ -138,26 +139,17 @@ export default function EventContent() {
         </span>
       ),
     },
-
     {
-      title: "Date",
-      key: "duration",
-      width: 190,
-
-      render: (_, record) => (
-        <div className="sw-table-date">
-          <div className="sw-table-date-row">
-            <ClockCircleOutlined />
-            <span>{dayjs(record.start_date).format("DD MMM YYYY, HH:mm")}</span>
-          </div>
-
-          <div className="sw-table-date-line" />
-
-          <div className="sw-table-date-row">
-            <ClockCircleOutlined />
-            <span>{dayjs(record.end_date).format("DD MMM YYYY, HH:mm")}</span>
-          </div>
-        </div>
+      title: "Occurrence",
+      dataIndex: "schedule_type",
+      key: "schedule_type",
+      ellipsis: true,
+      width: 150,
+      render: (value) => (
+        <span className="sw-table-location">
+          <CalendarOutlined />
+          {toSmartTitleCase(value)}
+        </span>
       ),
     },
 

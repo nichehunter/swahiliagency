@@ -34,6 +34,7 @@ import {
   BookingTab,
   TicketsTab,
   ActivityTab,
+  AmenityTab,
 } from "./tabs";
 import { useNotify } from "@/components/common/NotificationProvider";
 import {
@@ -118,6 +119,16 @@ export default function EventDetails() {
       children: (
         <>
           <LocationTab dataId={dataId} />
+        </>
+      ),
+    },
+    {
+      key: "amenity",
+      label: "Amenity",
+
+      children: (
+        <>
+          <AmenityTab dataId={dataId} />
         </>
       ),
     },

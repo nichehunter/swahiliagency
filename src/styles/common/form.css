@@ -1719,3 +1719,88 @@
     opacity: 0;
   }
 }
+
+/* =========================================================
+   EVENT ADD MODAL - COMPACT STEPPER
+========================================================= */
+
+.sw-event-add-modal.ant-modal {
+  width: 1150px !important;
+  max-width: calc(100vw - 32px);
+}
+
+.sw-event-add-modal .sw-form-stepper {
+  padding: 16px 20px;
+}
+
+.sw-event-add-modal .sw-form-stepper .ant-steps-item-icon {
+  width: 30px;
+  height: 30px;
+  margin-inline-end: 7px;
+  font-size: 12px;
+}
+
+.sw-event-add-modal .sw-form-stepper .ant-steps-item-title {
+  font-size: 11px !important;
+  font-weight: 600;
+  line-height: 18px !important;
+  white-space: nowrap;
+}
+
+.sw-event-add-modal .sw-form-stepper .ant-steps-item-content {
+  font-size: 9px !important;
+  min-width: 0;
+}
+
+.sw-event-add-modal .sw-form-stepper .ant-steps-item-description,
+.sw-event-add-modal .sw-form-stepper .ant-steps-item-subtitle,
+.sw-event-add-modal
+  .sw-form-stepper
+  .ant-steps-item-content
+  > .ant-steps-item-content {
+  margin-top: 2px;
+  font-size: 9px !important;
+  font-weight: 400 !important;
+  line-height: 13px !important;
+  color: var(--sw-text-muted) !important;
+  max-width: none !important;
+  white-space: nowrap;
+}
+
+.sw-event-add-modal .sw-form-step-header p,
+.sw-event-add-modal .sw-form-modal-title-content p {
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--sw-text-muted);
+}
+
+@media (max-width: 991px) {
+  .sw-event-add-modal .sw-form-stepper .ant-steps-item-title,
+  .sw-event-add-modal .sw-form-stepper .ant-steps-item-description,
+  .sw-event-add-modal .sw-form-stepper .ant-steps-item-content {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 767px) {
+  .sw-event-add-modal.ant-modal {
+    max-width: calc(100vw - 20px);
+    margin: 10px auto;
+  }
+
+  .sw-event-add-modal .sw-form-stepper {
+    padding: 17px 18px;
+  }
+
+  .sw-event-add-modal .sw-form-stepper .ant-steps-item-icon {
+    margin-inline-end: 0;
+  }
+
+  .sw-event-add-modal .sw-form-stepper .ant-steps-item-title,
+  .sw-event-add-modal .sw-form-stepper .ant-steps-item-description,
+  .sw-event-add-modal .sw-form-stepper .ant-steps-item-subtitle,
+  .sw-event-add-modal .sw-form-stepper .ant-steps-item-content {
+    display: none;
+  }
+}

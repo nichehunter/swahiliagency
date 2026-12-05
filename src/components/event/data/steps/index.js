@@ -1,6 +1,5 @@
-import { MediaOptions } from "./media";
-import { DateLocation } from "./location";
-import { Classification } from "./classification";
-import { BasicInformation } from "./basic";
-
-export { MediaOptions, DateLocation, Classification, BasicInformation };
+export { BasicInformation } from "./basic";
+export { Classification } from "./classification";
+export { EventSchedule } from "./schedule";
+export { LocationAmenities } from "./location";
+export { MediaOptions } from "./media";

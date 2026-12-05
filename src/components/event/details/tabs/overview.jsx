@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 import {
   EnvironmentOutlined,
@@ -7,6 +8,7 @@ import {
   UserOutlined,
   TagOutlined,
   SyncOutlined,
+  CalendarOutlined,
 } from "@ant-design/icons";
 import { Button, Input, Select, Tag, message } from "antd";
 import { useState, useEffect } from "react";
@@ -50,6 +52,25 @@ const statusOptions = [
   { value: 2, label: "Published" },
   { value: 3, label: "Postponed" },
   { value: 4, label: "Blocked" },
+];
+
+const scheduleTypes = [
+  {
+    value: "once",
+    label: "One-time Event",
+  },
+  {
+    value: "recurring",
+    label: "Recurring Event",
+  },
+  {
+    value: "irregular",
+    label: "Irregular Event",
+  },
+  {
+    value: "permanent",
+    label: "Permanent Event",
+  },
 ];
 
 export const OverviewTab = ({ dataId }) => {
@@ -257,6 +278,7 @@ export const OverviewTab = ({ dataId }) => {
       "sub_category_name",
       "venue_type_id",
       "venue_type_name",
+      "schedule_type",
       "status_id",
       "status_name",
     ];
@@ -570,6 +592,22 @@ export const OverviewTab = ({ dataId }) => {
                       }}
                     />
                   </div>
+                  <div className="sw-details-form-field">
+                    <label>Schedule Type</label>
+                    <Select
+                      value={data?.schedule_type || undefined}
+                      showSearch
+                      options={scheduleTypes}
+                      placeholder="Select schedule type"
+                      className="sw-form-select sw-form-select-edit"
+                      onChange={(value) => {
+                        setData({
+                          ...data,
+                          schedule_type: value,
+                        });
+                      }}
+                    />
+                  </div>
                   {/* STATUS */}
                   {!data?.is_blocked && (
                     <div className="sw-details-form-field">
@@ -636,6 +674,17 @@ export const OverviewTab = ({ dataId }) => {
 
                         <span className="sw-details-info-value">
                           {toSmartTitleCase(data?.venue_type_name)}
+                        </span>
+                      </div>
+
+                      <div className="sw-details-info-row">
+                        <div className="sw-details-info-label">
+                          <CalendarOutlined />
+                          Schedule
+                        </div>
+
+                        <span className="sw-details-info-value">
+                          {toSmartTitleCase(data?.schedule_type)}
                         </span>
                       </div>
 

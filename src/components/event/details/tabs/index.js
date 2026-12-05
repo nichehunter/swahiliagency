@@ -6,6 +6,7 @@ import { MediaTab } from "./media";
 import { BookingTab } from "./booking";
 import { TicketsTab } from "./ticket";
 import { ActivityTab } from "./activity";
+import { AmenityTab } from "./amenity";
 
 export {
   OverviewTab,
@@ -16,4 +17,5 @@ export {
   BookingTab,
   TicketsTab,
   ActivityTab,
+  AmenityTab,
 };

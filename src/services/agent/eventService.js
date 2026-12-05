@@ -28,6 +28,15 @@ export const patchEventSchedule = async (id, data) => {
 };
 
 // =========================================================
+// event patch amenity functions
+// =========================================================
+export const patchEventAmenity = async (id, data) => {
+  const response = await agentApi.patch(`/event/amenity/${id}`, data);
+
+  return response.data;
+};
+
+// =========================================================
 // event patch location functions
 // =========================================================
 export const patchEventLocation = async (id, data) => {
@@ -115,6 +124,15 @@ export const loadEventLocation = async (id) => {
 // =========================================================
 export const loadEventMedia = async (id) => {
   const response = await agentApi.get(`/event/media/${id}`);
+
+  return response.data;
+};
+
+// =========================================================
+// event amenity
+// =========================================================
+export const loadEventAmenity = async (id) => {
+  const response = await agentApi.get(`/event/amenity/${id}`);
 
   return response.data;
 };

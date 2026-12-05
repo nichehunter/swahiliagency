@@ -1,0 +1,154 @@
+/* =============================================
+   MEDIA UPLOAD CONTENT
+============================================= */
+
+.sw-form-upload-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sw-form-upload-content .ant-upload-wrapper {
+  display: block;
+  width: 100%;
+}
+
+.sw-form-upload-content .ant-upload-list {
+  width: 100%;
+}
+
+/* =============================================
+   MEDIA ITEM
+============================================= */
+
+.sw-form-media-item {
+  padding: 8px;
+  margin-top: 10px;
+  border: 1px solid var(--sw-border);
+  border-radius: 8px;
+  background: var(--sw-card);
+  transition: all 0.2s ease;
+}
+
+.sw-form-media-item:hover {
+  border-color: var(--sw-orange-light);
+}
+
+.sw-form-media-item-cover {
+  border-color: var(--sw-orange);
+  background: color-mix(in srgb, var(--sw-orange) 4%, var(--sw-white));
+}
+
+.sw-form-media-item .ant-upload-list-item {
+  margin-top: 0 !important;
+  border: none !important;
+  padding: 6px !important;
+}
+
+.sw-form-media-item .ant-upload-list-item-name {
+  color: var(--sw-text);
+  font-size: 12px;
+}
+
+.sw-form-media-item .ant-upload-list-item-thumbnail {
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+.sw-form-media-item .ant-upload-list-item-thumbnail img {
+  object-fit: cover;
+}
+
+/* =============================================
+   MEDIA ITEM ACTIONS
+============================================= */
+
+.sw-form-media-item-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 6px 8px 2px;
+}
+
+/* =============================================
+   COVER IMAGE LABEL
+============================================= */
+
+.sw-form-media-cover-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid color-mix(in srgb, var(--sw-orange) 25%, var(--sw-white));
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--sw-orange) 10%, var(--sw-white));
+  color: var(--sw-orange);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sw-form-media-cover-label .anticon {
+  font-size: 12px;
+}
+
+/* =============================================
+   SET COVER BUTTON
+============================================= */
+
+.sw-form-media-cover-button {
+  padding: 5px 9px;
+  border: 1px solid var(--sw-border);
+  border-radius: 5px;
+  background: var(--sw-white);
+  color: var(--sw-text-light);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sw-form-media-cover-button:hover {
+  border-color: var(--sw-orange);
+  color: var(--sw-orange);
+  background: color-mix(in srgb, var(--sw-orange) 5%, var(--sw-white));
+}
+
+/* =============================================
+   MEDIA COUNT
+============================================= */
+
+.sw-form-media-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-top: 12px;
+  border: 1px solid var(--sw-border);
+  border-radius: 6px;
+  background: var(--sw-bg);
+  color: var(--sw-text-light);
+  font-size: 12px;
+}
+
+.sw-form-media-count .anticon {
+  color: var(--sw-orange);
+  font-size: 15px;
+}
+
+/* =============================================
+   RESPONSIVE
+============================================= */
+
+@media (max-width: 767px) {
+  .sw-form-media-item {
+    padding: 6px;
+  }
+
+  .sw-form-media-item-actions {
+    padding: 5px;
+  }
+
+  .sw-form-media-cover-button,
+  .sw-form-media-cover-label {
+    font-size: 10px;
+  }
+}

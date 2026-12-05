@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
 import { useNotify } from "@/components/common/NotificationProvider";
@@ -9,6 +10,25 @@ import {
 import { CalendarOutlined } from "@ant-design/icons";
 import { Select } from "antd";
 import { useState, useEffect } from "react";
+
+const scheduleTypes = [
+  {
+    value: "once",
+    label: "One-time Event",
+  },
+  {
+    value: "recurring",
+    label: "Recurring Event",
+  },
+  {
+    value: "irregular",
+    label: "Irregular Event",
+  },
+  {
+    value: "permanent",
+    label: "Permanent Event",
+  },
+];
 
 export const Classification = ({
   values,
@@ -275,6 +295,47 @@ export const Classification = ({
 
             {getError("venue_type_id") && (
               <span className="sw-form-error">{errors.venue_type_id}</span>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* EVENT SCHEDULE TYPE */}
+
+      <div className="row mt-3">
+        <div className="col-12">
+          <div className="sw-form-field">
+            <label>
+              Event Schedule Type
+              <span>*</span>
+            </label>
+
+            <Select
+              value={values.schedule_type || undefined}
+              placeholder="Select event schedule type"
+              showSearch
+              options={scheduleTypes}
+              className={`sw-form-select ${
+                getError("schedule_type") ? "sw-form-control-error" : ""
+              }`}
+              classNames={{
+                popup: {
+                  root: "sw-form-select-dropdown",
+                },
+              }}
+              onChange={(value) => {
+                setFieldValue("schedule_type", value);
+              }}
+              onBlur={() =>
+                setTouched({
+                  ...touched,
+                  schedule_type: true,
+                })
+              }
+            />
+
+            {getError("schedule_type") && (
+              <span className="sw-form-error">{errors.schedule_type}</span>
             )}
           </div>
         </div>

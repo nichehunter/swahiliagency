@@ -1,0 +1,474 @@
+/* =============================================
+   EVENT SCHEDULE TYPE
+============================================= */
+
+.sw-schedule-type {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  margin-bottom: 24px;
+  background: var(--sw-bg);
+  border: 1px solid var(--sw-border);
+  border-radius: 10px;
+}
+
+.sw-schedule-type .sw-schedule-type-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  background: var(--sw-white);
+  border: 1px solid var(--sw-border);
+  border-radius: 10px;
+  color: var(--sw-orange);
+  font-size: 20px;
+}
+
+.sw-schedule-type .sw-schedule-type-content {
+  flex: 1;
+}
+
+.sw-schedule-type .sw-schedule-type-content h4 {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sw-navy);
+}
+
+.sw-schedule-type .sw-schedule-type-content p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sw-text-light);
+}
+
+/* =============================================
+   SCHEDULE CONTENT
+============================================= */
+
+.sw-schedule-content .ant-picker,
+.sw-schedule-content .ant-input-number,
+.sw-schedule-content .ant-input-number-group-wrapper,
+.sw-schedule-content .ant-select {
+  width: 100%;
+}
+
+.sw-schedule-content .sw-form-field {
+  min-width: 0;
+}
+
+.sw-schedule-help {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--sw-text-light);
+}
+
+/* =============================================
+   INFORMATION NOTE
+============================================= */
+
+.sw-schedule-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--sw-blue) 20%, var(--sw-white));
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--sw-blue) 5%, var(--sw-white));
+  color: var(--sw-blue);
+}
+
+.sw-schedule-note > .anticon {
+  margin-top: 2px;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.sw-schedule-note > span:not(.anticon) {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =============================================
+   WEEKDAY SELECTION
+============================================= */
+
+/* =============================================
+   RECURRENCE INTERVAL INPUT
+============================================= */
+
+.sw-schedule-interval {
+  display: flex;
+  width: 100%;
+}
+
+.sw-schedule-interval .ant-input-number {
+  flex: 1;
+  width: 100% !important;
+  min-width: 0;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+
+.sw-schedule-interval-addon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+  min-width: 85px;
+  height: 50px;
+  padding: 0 14px;
+
+  border: 1px solid var(--sw-border);
+  border-left: none;
+  border-radius: 0 5px 5px 0;
+
+  background: var(--sw-bg);
+  color: var(--sw-text-light);
+
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sw-schedule-weekdays {
+  padding: 12px;
+  border: 1px solid var(--sw-border);
+  border-radius: 8px;
+  background: var(--sw-card);
+}
+
+.sw-schedule-weekdays .ant-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.sw-schedule-weekdays .sw-schedule-weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 65px;
+  padding: 10px 8px;
+  margin: 0;
+  border: 1px solid var(--sw-border);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sw-text);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sw-schedule-weekdays .sw-schedule-weekday:hover {
+  border-color: var(--sw-orange);
+  color: var(--sw-orange);
+}
+
+.sw-schedule-weekdays .sw-schedule-weekday.ant-checkbox-wrapper-checked {
+  border-color: var(--sw-orange);
+  background: color-mix(in srgb, var(--sw-orange) 8%, var(--sw-white));
+  color: var(--sw-orange);
+}
+
+.sw-schedule-weekdays .sw-schedule-weekday .ant-checkbox + span {
+  padding-inline-end: 0;
+}
+
+/* CHECKBOX COLORS */
+
+.sw-schedule-weekdays .ant-checkbox-checked .ant-checkbox-inner {
+  background-color: var(--sw-orange);
+  border-color: var(--sw-orange);
+}
+
+.sw-schedule-weekdays .ant-checkbox-wrapper:hover .ant-checkbox-inner {
+  border-color: var(--sw-orange);
+}
+
+.sw-schedule-weekdays .ant-checkbox-checked::after {
+  border-color: var(--sw-orange);
+}
+
+.sw-schedule-weekdays.sw-schedule-weekdays-error {
+  border-color: #ff4d4f;
+}
+
+/* =============================================
+   RECURRENCE END OPTIONS
+============================================= */
+
+.sw-schedule-end-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.sw-schedule-end-options .ant-radio-wrapper {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  padding: 12px 14px;
+  margin: 0;
+  border: 1px solid var(--sw-border);
+  border-radius: 8px;
+  background: var(--sw-card);
+  transition: all 0.2s ease;
+}
+
+.sw-schedule-end-options .ant-radio-wrapper:hover {
+  border-color: var(--sw-orange);
+}
+
+.sw-schedule-end-options .ant-radio-wrapper.ant-radio-wrapper-checked {
+  border-color: var(--sw-orange);
+  background: color-mix(in srgb, var(--sw-orange) 5%, var(--sw-white));
+}
+
+.sw-schedule-end-options .ant-radio-wrapper .ant-radio {
+  margin-top: 2px;
+}
+
+.sw-schedule-end-options .ant-radio-wrapper > span:last-child {
+  flex: 1;
+}
+
+/* RADIO COLORS */
+
+.sw-schedule-end-options .ant-radio-checked .ant-radio-inner {
+  background-color: var(--sw-orange);
+  border-color: var(--sw-orange);
+}
+
+.sw-schedule-end-options .ant-radio-wrapper:hover .ant-radio-inner {
+  border-color: var(--sw-orange);
+}
+
+.sw-schedule-end-options .sw-schedule-radio-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sw-schedule-end-options .sw-schedule-radio-content strong {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sw-navy);
+}
+
+.sw-schedule-end-options .sw-schedule-radio-content span {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--sw-text-light);
+}
+
+/* =============================================
+   OCCURRENCE HEADING
+============================================= */
+
+.sw-schedule-occurrence-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sw-schedule-occurrence-heading h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sw-navy);
+}
+
+.sw-schedule-occurrence-heading p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sw-text-light);
+}
+
+.sw-schedule-occurrence-heading .sw-schedule-occurrence-count {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  background: var(--sw-bg);
+  border: 1px solid var(--sw-border);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--sw-navy);
+}
+
+/* =============================================
+   EMPTY OCCURRENCES
+============================================= */
+
+.sw-schedule-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  margin-bottom: 14px;
+  border: 1px dashed var(--sw-text-muted);
+  border-radius: 10px;
+  background: var(--sw-bg);
+  text-align: center;
+}
+
+.sw-schedule-empty > .anticon {
+  margin-bottom: 12px;
+  font-size: 30px;
+  color: var(--sw-text-muted);
+}
+
+.sw-schedule-empty h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sw-navy);
+}
+
+.sw-schedule-empty p {
+  max-width: 320px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sw-text-light);
+}
+
+/* =============================================
+   OCCURRENCE LIST
+============================================= */
+
+.sw-schedule-occurrences {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sw-schedule-occurrence {
+  padding: 16px;
+  border: 1px solid var(--sw-border);
+  border-radius: 10px;
+  background: var(--sw-card);
+}
+
+.sw-schedule-occurrence .sw-schedule-occurrence-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--sw-border);
+}
+
+.sw-schedule-occurrence .sw-schedule-occurrence-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sw-schedule-occurrence .sw-schedule-occurrence-title h5 {
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sw-navy);
+}
+
+.sw-schedule-occurrence .sw-schedule-occurrence-title span:not(.anticon) {
+  font-size: 11px;
+  color: var(--sw-text-light);
+}
+
+.sw-schedule-occurrence .sw-schedule-occurrence-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--sw-orange) 10%, var(--sw-white));
+  color: var(--sw-orange);
+  font-size: 16px;
+}
+
+.sw-schedule-occurrence .sw-schedule-remove-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+}
+
+.sw-schedule-occurrence .sw-schedule-remove-button:hover {
+  background: #fef2f2 !important;
+}
+
+/* =============================================
+   ADD OCCURRENCE BUTTON
+============================================= */
+
+.sw-schedule-add-button {
+  height: 42px;
+  margin-top: 14px;
+  border-radius: 8px;
+  border-color: var(--sw-orange);
+  background: var(--sw-white);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sw-orange);
+  transition: all 0.2s ease;
+}
+
+.sw-schedule-add-button:hover {
+  border-color: var(--sw-orange-light) !important;
+  color: var(--sw-orange) !important;
+  background: color-mix(
+    in srgb,
+    var(--sw-orange) 5%,
+    var(--sw-white)
+  ) !important;
+}
+
+/* =============================================
+   RESPONSIVE
+============================================= */
+
+@media (max-width: 767px) {
+  .sw-schedule-content .row {
+    row-gap: 16px;
+  }
+
+  .sw-schedule-type {
+    align-items: flex-start;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .sw-schedule-weekdays .sw-schedule-weekday {
+    flex: 0 0 calc(25% - 6px);
+    min-width: 55px;
+  }
+
+  .sw-schedule-occurrence {
+    padding: 12px;
+  }
+
+  .sw-schedule-occurrence-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

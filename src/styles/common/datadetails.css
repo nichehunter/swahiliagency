@@ -1958,3 +1958,572 @@
 
   pointer-events: none;
 }
+
+/* ==========================================
+   EVENT SCHEDULE TYPE
+========================================== */
+
+.sw-details-schedule-type {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 22px;
+  border: 1px solid var(--sw-border);
+  border-radius: 10px;
+  background: var(--sw-bg);
+}
+
+.sw-details-schedule-type-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--sw-orange);
+  color: var(--sw-white);
+  font-size: 20px;
+}
+
+.sw-details-schedule-type-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+}
+
+.sw-details-schedule-type-info strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sw-navy);
+}
+
+.sw-details-schedule-type-info span {
+  font-size: 11px;
+  color: var(--sw-text-muted);
+}
+
+/* ==========================================
+   RECURRING SCHEDULE
+========================================== */
+
+.sw-details-recurrence-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 16px;
+}
+
+.sw-details-recurrence-days {
+  margin-top: 24px;
+}
+
+.sw-details-recurrence-days label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--sw-text-light);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.sw-details-weekdays {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sw-details-weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--sw-border);
+  border-radius: 7px;
+  background: var(--sw-bg);
+  color: var(--sw-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.sw-details-weekday-active {
+  border-color: var(--sw-orange);
+  background: var(--sw-orange);
+  color: var(--sw-white);
+}
+
+/* ==========================================
+   EVENT OCCURRENCES
+========================================== */
+
+.sw-details-occurrences {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--sw-border);
+}
+
+.sw-details-occurrences-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.sw-details-occurrences-header h3 {
+  margin: 0;
+  color: var(--sw-navy);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sw-details-occurrences-header > span {
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--sw-bg);
+  color: var(--sw-text-light);
+  font-size: 11px;
+}
+
+.sw-details-occurrence {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--sw-border);
+}
+
+.sw-details-occurrence:last-child {
+  border-bottom: none;
+}
+
+.sw-details-occurrence-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sw-details-occurrence-info strong {
+  color: var(--sw-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sw-details-occurrence-info span {
+  color: var(--sw-text-muted);
+  font-size: 11px;
+}
+
+.sw-details-occurrence .ant-tag {
+  margin: 0;
+  text-transform: capitalize;
+  font-size: 10px;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 991px) {
+  .sw-details-recurrence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .sw-details-recurrence-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sw-details-occurrence {
+    gap: 8px;
+  }
+
+  .sw-details-weekday {
+    min-width: 36px;
+    height: 32px;
+  }
+}
+
+/* =================================================
+   EVENT OCCURRENCES
+================================================= */
+
+.sw-details-occurrences {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--sw-border);
+}
+
+/* =================================================
+   OCCURRENCES HEADER
+================================================= */
+
+.sw-details-occurrences-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sw-details-occurrences-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sw-navy);
+}
+
+.sw-details-occurrences-header p {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--sw-text-light);
+}
+
+.sw-occurrences-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--sw-border);
+  border-radius: 6px;
+  background: var(--sw-bg);
+  color: var(--sw-text-light);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* =================================================
+   MONTH GROUPS
+================================================= */
+
+.sw-occurrence-months {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sw-occurrence-month {
+  min-width: 0;
+}
+
+.sw-occurrence-month-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sw-occurrence-month-header > .anticon {
+  font-size: 13px;
+  color: var(--sw-orange);
+}
+
+.sw-occurrence-month-header h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sw-navy);
+}
+
+.sw-occurrence-month-header > span:last-child {
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--sw-bg);
+  color: var(--sw-text-muted);
+  font-size: 10px;
+}
+
+/* =================================================
+   RESPONSIVE OCCURRENCE GRID
+================================================= */
+
+.sw-occurrence-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+}
+
+/* =================================================
+   OCCURRENCE CARD
+================================================= */
+
+.sw-occurrence-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 12px 6px 10px;
+  background: var(--sw-white);
+  border: 1px solid var(--sw-border);
+  border-radius: 10px;
+  text-align: center;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.sw-occurrence-card:hover {
+  border-color: var(--sw-orange);
+  box-shadow: 0 3px 12px rgba(11, 23, 54, 0.05);
+}
+
+/* =================================================
+   DAY
+================================================= */
+
+.sw-occurrence-day {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--sw-text-light);
+}
+
+/* =================================================
+   DATE NUMBER
+================================================= */
+
+.sw-occurrence-date {
+  margin: 2px 0;
+  color: var(--sw-navy);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 38px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sw-occurrence-month-label {
+  color: var(--sw-text-muted);
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+/* =================================================
+   OCCURRENCE TIME
+================================================= */
+
+.sw-occurrence-time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--sw-border);
+  color: var(--sw-text);
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sw-occurrence-time .anticon {
+  color: var(--sw-text-muted);
+  font-size: 10px;
+}
+
+.sw-occurrence-end-date {
+  margin-top: 4px;
+  color: var(--sw-text-muted);
+  font-size: 10px;
+}
+
+/* =================================================
+   OCCURRENCE STATUS
+================================================= */
+
+.sw-occurrence-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-top: auto;
+  padding-top: 9px;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sw-occurrence-status-dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sw-occurrence-status--scheduled {
+  color: var(--sw-text-light);
+}
+
+/* =================================================
+   NEXT OCCURRENCE
+================================================= */
+
+.sw-occurrence-card--next {
+  border-color: var(--sw-orange);
+  background: rgba(255, 122, 0, 0.045);
+}
+
+.sw-occurrence-card--next .sw-occurrence-day,
+.sw-occurrence-card--next .sw-occurrence-date,
+.sw-occurrence-status--next {
+  color: var(--sw-orange);
+}
+
+/* =================================================
+   ONGOING OCCURRENCE
+================================================= */
+
+.sw-occurrence-card--ongoing {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.045);
+}
+
+.sw-occurrence-card--ongoing .sw-occurrence-day,
+.sw-occurrence-card--ongoing .sw-occurrence-date,
+.sw-occurrence-status--ongoing {
+  color: #16a34a;
+}
+
+/* =================================================
+   CANCELLED OCCURRENCE
+================================================= */
+
+.sw-occurrence-card--cancelled {
+  border-color: #fecaca;
+  background: #fffafa;
+}
+
+.sw-occurrence-card--cancelled .sw-occurrence-date {
+  color: #94a3b8;
+  text-decoration: line-through;
+}
+
+.sw-occurrence-status--cancelled {
+  color: #dc2626;
+}
+
+/* =================================================
+   POSTPONED OCCURRENCE
+================================================= */
+
+.sw-occurrence-card--postponed {
+  border-color: #fde68a;
+  background: #fffbeb;
+}
+
+.sw-occurrence-status--postponed {
+  color: #d97706;
+}
+
+/* =================================================
+   COMPLETED OCCURRENCE
+================================================= */
+
+.sw-occurrence-card--completed {
+  background: var(--sw-bg);
+}
+
+.sw-occurrence-status--completed {
+  color: var(--sw-text-muted);
+}
+
+/* =================================================
+   RESPONSIVE
+================================================= */
+
+@media (max-width: 768px) {
+  .sw-occurrence-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 8px;
+  }
+
+  .sw-occurrence-card {
+    padding: 10px 5px;
+  }
+
+  .sw-occurrence-date {
+    font-size: 28px;
+    line-height: 34px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sw-occurrence-grid {
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 6px;
+  }
+
+  .sw-occurrence-time .anticon {
+    display: none;
+  }
+
+  .sw-details-occurrences-header h3 {
+    font-size: 13px;
+  }
+}
+
+/* ==============================================
+   SCHEDULE TYPE CONVERSION
+============================================== */
+
+.sw-schedule-conversion {
+  margin-bottom: 20px;
+  padding: 16px;
+  border: 1px solid var(--sw-border);
+  border-radius: 10px;
+  background: var(--sw-bg);
+}
+
+.sw-schedule-conversion .sw-form-field {
+  margin-bottom: 0;
+}
+
+.sw-schedule-conversion .ant-select {
+  width: 100%;
+}
+
+.sw-schedule-conversion-alert {
+  margin-bottom: 20px;
+  border-radius: 8px;
+}
+
+/* ==============================================
+   RECURRENCE NOT CONFIGURED
+============================================== */
+
+.sw-recurrence-not-configured {
+  padding: 30px 20px;
+  margin-top: 16px;
+  border: 1px dashed var(--sw-border);
+  border-radius: 12px;
+  background: var(--sw-bg);
+}
+
+.sw-recurrence-not-configured h4 {
+  margin: 10px 0 6px;
+  color: var(--sw-navy);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sw-recurrence-not-configured p {
+  margin: 0;
+  color: var(--sw-text-light);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sw-recurrence-not-configured .ant-btn {
+  margin-top: 6px;
+}

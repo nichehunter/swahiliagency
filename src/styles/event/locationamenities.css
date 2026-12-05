@@ -1,0 +1,179 @@
+/* Map wrapper and height correction */
+.sw-location-map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  min-height: 350px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--sw-border);
+  border-radius: 12px;
+  background: var(--sw-bg);
+}
+.sw-location-map-wrapper .sw-details-map-container {
+  position: relative;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  border-radius: inherit;
+}
+/* Circular map controls */
+.sw-location-map-wrapper .sw-details-map-controls {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  bottom: auto;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 0;
+  overflow: visible;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.sw-location-map-wrapper .sw-details-map-controls .sw-map-control-button {
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--sw-border);
+  border-radius: 50%;
+  background: var(--sw-white);
+  color: var(--sw-navy);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(11, 23, 54, 0.12);
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.sw-location-map-wrapper .sw-details-map-controls .sw-map-control-button:hover {
+  border-color: var(--sw-orange);
+  background: var(--sw-orange);
+  color: var(--sw-white);
+  transform: translateY(-1px);
+}
+.sw-location-map-wrapper .sw-details-map-controls .sw-map-locate-button {
+  margin-bottom: 5px;
+  border-color: var(--sw-orange);
+  background: var(--sw-orange);
+  color: var(--sw-white);
+  font-size: 19px;
+  box-shadow: 0 4px 12px rgba(255, 122, 0, 0.28);
+}
+.sw-location-map-wrapper .sw-details-map-controls .sw-map-locate-button:hover {
+  background: var(--sw-orange-light);
+}
+.sw-location-map-wrapper
+  .sw-details-map-controls
+  .sw-map-control-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+/* Location confirmation above attribution */
+.sw-location-map-wrapper .sw-location-confirm {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  right: auto;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  transform: translateX(-50%);
+}
+.sw-location-map-wrapper .sw-location-confirm .sw-map-confirm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 10px 20px;
+  border: 1px solid var(--sw-orange);
+  border-radius: 30px;
+  background: linear-gradient(135deg, var(--sw-orange), var(--sw-orange-light));
+  color: var(--sw-white);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 122, 0, 0.3);
+  transition:
+    background 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.sw-location-map-wrapper .sw-map-confirm-button .anticon {
+  font-size: 15px;
+}
+.sw-location-map-wrapper .sw-location-confirm .sw-map-confirm-button:hover {
+  background: var(--sw-orange);
+  transform: translateY(-2px);
+}
+.sw-location-map-wrapper .sw-map-control-button:focus-visible,
+.sw-location-map-wrapper .sw-map-confirm-button:focus-visible {
+  outline: 3px solid var(--sw-orange-light);
+  outline-offset: 3px;
+}
+.sw-location-map-wrapper .leaflet-control-attribution {
+  font-size: 9px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--sw-text-light);
+}
+.sw-location-map-wrapper .leaflet-control-attribution a {
+  color: var(--sw-blue);
+}
+@media (max-width: 767px) {
+  .sw-location-map-wrapper {
+    height: 300px;
+    min-height: 300px;
+  }
+  .sw-location-map-wrapper .sw-details-map-controls {
+    top: 10px;
+    right: 10px;
+    gap: 7px;
+  }
+  .sw-location-map-wrapper .sw-details-map-controls .sw-map-control-button {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    flex-basis: 36px;
+    font-size: 14px;
+  }
+  .sw-location-map-wrapper .sw-details-map-controls .sw-map-locate-button {
+    font-size: 17px;
+  }
+  .sw-location-map-wrapper .sw-location-confirm {
+    bottom: 25px;
+  }
+  .sw-location-map-wrapper .sw-location-confirm .sw-map-confirm-button {
+    min-height: 36px;
+    padding: 8px 16px;
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-location-map-wrapper .sw-map-control-button,
+  .sw-location-map-wrapper .sw-map-confirm-button {
+    transition: none !important;
+  }
+}

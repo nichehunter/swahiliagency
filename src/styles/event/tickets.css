@@ -1,0 +1,579 @@
+/* =========================================================
+   PRICING CARD BODY SPACING
+========================================================= */
+
+.sw-details-card > .sw-ticket-card-body {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+}
+
+.sw-ticket-card-body > .sw-ticket-list-header {
+  margin-top: 4px;
+  margin-bottom: 16px;
+}
+
+.sw-ticket-card-body > .sw-details-ticket-list {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .sw-details-card > .sw-ticket-card-body {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sw-details-card > .sw-ticket-card-body {
+    padding: 12px;
+  }
+}
+
+/* =========================================================
+   EVENT PRICING & ADMISSION
+========================================================= */
+
+.sw-ticket-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: #f8fafc;
+  border: 1px solid #e9edf2;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 22px;
+}
+
+.sw-ticket-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 16px;
+  border-right: 1px solid #e5e7eb;
+  min-width: 0;
+}
+
+.sw-ticket-summary-item:first-child {
+  padding-left: 0;
+}
+
+.sw-ticket-summary-item:last-child {
+  border-right: 0;
+}
+
+.sw-ticket-summary-item > span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.sw-ticket-summary-item > strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0b1736;
+}
+
+/* =========================================================
+   READ ONLY NOTICE
+========================================================= */
+
+.sw-ticket-readonly {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  margin-bottom: 18px;
+  color: #92400e;
+}
+
+.sw-ticket-readonly > .anticon {
+  font-size: 19px;
+  margin-top: 3px;
+}
+
+.sw-ticket-readonly > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sw-ticket-readonly strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sw-ticket-readonly span {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   FREE ADMISSION
+========================================================= */
+
+.sw-ticket-free-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+}
+
+.sw-ticket-free-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  background: #dcfce7;
+  color: #16a34a;
+  border-radius: 14px;
+  font-size: 28px;
+}
+
+.sw-ticket-free-card h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #166534;
+  margin: 0 0 6px;
+}
+
+.sw-ticket-free-card p {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+
+/* =========================================================
+   ADMISSION LIST HEADER
+========================================================= */
+
+.sw-ticket-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sw-ticket-list-header h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0b1736;
+  margin: 0 0 4px;
+}
+
+.sw-ticket-list-header p {
+  font-size: 11px;
+  color: #64748b;
+  margin: 0;
+}
+
+/* =========================================================
+   PRICE ROW
+========================================================= */
+
+.sw-ticket-price-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sw-ticket-price-row .sw-details-ticket-icon {
+  flex-shrink: 0;
+  color: #ff7a00;
+  background: #fff4e8;
+}
+
+.sw-ticket-price-row .sw-details-ticket-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sw-ticket-price-row .sw-details-ticket-content strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0b1736;
+  overflow-wrap: anywhere;
+}
+
+.sw-ticket-price-row .sw-details-ticket-content span {
+  font-size: 12px;
+  color: #64748b;
+  overflow-wrap: anywhere;
+}
+
+.sw-ticket-price-row .sw-details-ticket-price {
+  flex-shrink: 0;
+  min-width: 110px;
+  text-align: right;
+}
+
+.sw-ticket-price-row .sw-details-ticket-price strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ff7a00;
+}
+
+.sw-ticket-price-row .sw-details-ticket-price span {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.sw-ticket-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  gap: 4px;
+}
+
+.sw-ticket-actions .ant-btn {
+  width: 32px;
+  height: 32px;
+}
+
+/* =========================================================
+   MODAL
+========================================================= */
+
+.sw-ticket-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0b1736;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.sw-ticket-modal-title > .anticon {
+  font-size: 20px;
+  color: #ff7a00;
+}
+
+.sw-ticket-modal .ant-modal-body {
+  padding-top: 14px;
+  max-height: 70vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sw-ticket-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sw-ticket-modal-body .sw-form-control,
+.sw-ticket-modal-body .sw-form-select {
+  width: 100%;
+}
+
+.sw-ticket-modal-body .sw-form-field {
+  min-width: 0;
+}
+
+.sw-ticket-modal-body .sw-form-field label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =========================================================
+   PRICING MODE CARDS
+========================================================= */
+
+.sw-ticket-mode-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.sw-ticket-mode-card.ant-radio-wrapper {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 14px;
+  margin: 0;
+  min-width: 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sw-ticket-mode-card.ant-radio-wrapper:hover {
+  border-color: #ff7a00;
+}
+
+.sw-ticket-mode-card.ant-radio-wrapper.active {
+  border-color: #ff7a00;
+  background: #fff8f0;
+  box-shadow: 0 0 0 1px rgba(255, 122, 0, 0.08);
+}
+
+.sw-ticket-mode-card .ant-radio {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.sw-ticket-mode-card .ant-radio + span {
+  width: 100%;
+  padding: 0;
+}
+
+.sw-ticket-mode-card .ant-radio-checked .ant-radio-inner {
+  background: #ff7a00;
+  border-color: #ff7a00;
+}
+
+.sw-ticket-mode-content {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sw-ticket-mode-icon {
+  color: #ff7a00;
+  font-size: 24px;
+  margin-bottom: 3px;
+}
+
+.sw-ticket-mode-content strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b1736;
+}
+
+.sw-ticket-mode-content small {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+/* =========================================================
+   INFORMATION
+========================================================= */
+
+.sw-ticket-information {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sw-ticket-information > .anticon {
+  font-size: 16px;
+  margin-top: 2px;
+}
+
+/* =========================================================
+   PRICE FORM CARD
+========================================================= */
+
+.sw-ticket-form-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 16px;
+}
+
+.sw-ticket-form-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #f1f5f9;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.sw-ticket-form-card-header strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0b1736;
+}
+
+.sw-ticket-currency-addon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border: 1px solid #d9d9d9;
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.sw-ticket-currency-addon + .ant-input-number {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.sw-ticket-help {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin-top: 5px;
+}
+
+/* =========================================================
+   SAVE BUTTON
+========================================================= */
+
+.sw-ticket-save-button.ant-btn-primary {
+  background: #ff7a00;
+  border-color: #ff7a00;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.sw-ticket-save-button.ant-btn-primary:not(:disabled):hover {
+  background: #ed7100;
+  border-color: #ed7100;
+  color: #ffffff;
+}
+
+.sw-ticket-save-button.ant-btn-primary:disabled {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+  .sw-ticket-summary {
+    padding: 12px;
+  }
+
+  .sw-ticket-summary-item {
+    padding: 0 10px;
+  }
+
+  .sw-ticket-summary-item > strong {
+    font-size: 12px;
+  }
+
+  .sw-ticket-summary-item > span {
+    font-size: 10px;
+  }
+
+  .sw-ticket-mode-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sw-ticket-mode-content {
+    padding-right: 20px;
+  }
+
+  .sw-ticket-form-card {
+    padding: 12px;
+  }
+
+  .sw-ticket-form-card .row {
+    row-gap: 14px;
+  }
+
+  .sw-ticket-price-row {
+    gap: 10px;
+  }
+
+  .sw-ticket-price-row .sw-details-ticket-price {
+    min-width: 85px;
+  }
+
+  .sw-ticket-price-row .sw-details-ticket-price strong {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sw-ticket-summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .sw-ticket-summary-item {
+    border-right: 0;
+    padding: 0;
+  }
+
+  .sw-ticket-summary-item:first-child {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 12px;
+  }
+
+  .sw-ticket-list-header {
+    align-items: flex-start;
+  }
+
+  .sw-ticket-price-row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .sw-ticket-price-row .sw-details-ticket-content {
+    min-width: 0;
+  }
+
+  .sw-ticket-price-row .sw-details-ticket-price {
+    min-width: 0;
+  }
+
+  .sw-ticket-price-row .sw-details-ticket-price strong {
+    font-size: 12px;
+  }
+
+  .sw-ticket-actions {
+    grid-column: 2 / -1;
+    border-top: 1px solid #f1f5f9;
+    padding-top: 5px;
+  }
+
+  .sw-ticket-free-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .sw-ticket-free-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+  }
+
+  .sw-ticket-modal .ant-modal-body {
+    max-height: 65dvh;
+  }
+
+  .sw-ticket-mode-card.ant-radio-wrapper {
+    padding: 12px;
+  }
+}

@@ -1,0 +1,96 @@
+.sw-pricing-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.sw-pricing-mode {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px;
+  text-align: left;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  color: #0b1736;
+  cursor: pointer;
+}
+.sw-pricing-mode > .anticon {
+  font-size: 23px;
+  color: #ff7a00;
+}
+.sw-pricing-mode strong {
+  font-size: 13px;
+}
+.sw-pricing-mode small {
+  font-size: 11px;
+  color: #64748b;
+}
+.sw-pricing-mode.active {
+  border-color: #ff7a00;
+  background: #fff4e8;
+}
+.sw-pricing-mode .sw-pricing-check {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font-size: 15px;
+}
+.sw-pricing-mode:focus-visible {
+  outline: 2px solid #ff7a00;
+  outline-offset: 2px;
+}
+.sw-pricing-free {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f0fdf4;
+  color: #166534;
+  font-size: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.sw-pricing-heading,
+.sw-pricing-row-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0 10px;
+  font-size: 13px;
+}
+.sw-pricing-row {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.sw-pricing-row-heading {
+  margin-top: 0;
+}
+.sw-pricing-fields {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.sw-pricing-fields > div {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+@media (max-width: 600px) {
+  .sw-pricing-modes {
+    grid-template-columns: 1fr;
+  }
+  .sw-pricing-mode {
+    padding: 10px 14px;
+  }
+  .sw-pricing-fields {
+    flex-direction: column;
+  }
+  .sw-pricing-fields > div {
+    flex: auto;
+  }
+}

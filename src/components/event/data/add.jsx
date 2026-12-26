@@ -14,6 +14,7 @@ import {
   EnvironmentOutlined,
   FileTextOutlined,
   PictureOutlined,
+  DollarOutlined,
 } from "@ant-design/icons";
 import AppButton from "@/components/common/AppButton";
 
@@ -27,8 +28,8 @@ import {
   EventSchedule,
   LocationAmenities,
   MediaOptions,
+  PricingAdmission,
 } from "./steps";
-
 import { Formik, getIn, setIn } from "formik";
 import { useConfirm } from "@/components/common/ConfirmProvider";
 import { useLoading } from "@/components/common/LoadingProvider";
@@ -311,6 +312,45 @@ const locationAmenitiesSchema = Yup.object({
     .notRequired(),
 });
 
+const pricingSchema = Yup.object({
+  pricing_mode: Yup.string()
+    .oneOf(["free", "general", "tiered"])
+    .required("Select admission type"),
+  currency: Yup.string().oneOf(["TZS", "USD", "EUR"]).required(),
+  prices: Yup.array()
+    .of(
+      Yup.object({
+        name: Yup.string().trim().max(100).required("Enter admission name"),
+        amount: Yup.string()
+          .required("Enter amount")
+          .matches(
+            /^\d{1,12}(\.\d{1,2})?$/,
+            "Enter a valid amount with up to 2 decimal places",
+          ),
+        description: Yup.string().default(""),
+      }),
+    )
+    .required()
+    .test("pricing-rules", function (items) {
+      const mode = this.parent.pricing_mode;
+      const fail = (message) => this.createError({ message });
+      const rows = items || [];
+      if (mode === "free")
+        return rows.length === 0 || fail("Free events cannot have prices");
+      if (mode === "general" && rows.length !== 1)
+        return fail("Provide one admission price");
+      if (mode === "tiered" && rows.length < 2)
+        return fail("Provide at least two admission categories");
+      if (!rows.some((row) => Number(row.amount) > 0))
+        return fail("At least one price must be greater than zero");
+      const names = rows.map((row) => (row.name || "").trim().toLowerCase());
+      return (
+        new Set(names).size === names.length ||
+        fail("Admission names must be unique")
+      );
+    }),
+});
+
 const mediaOptionsSchema = Yup.object({
   medias: Yup.array()
     .of(
@@ -361,6 +401,7 @@ const stepSchemas = [
   classificationSchema,
   eventScheduleSchema,
   locationAmenitiesSchema,
+  pricingSchema,
   mediaOptionsSchema,
 ];
 
@@ -415,7 +456,12 @@ const initialValues = {
 
   amenities: [],
 
-  // STEP 5: MEDIA & OPTIONS
+  // STEP 5: PRICING & ADMISSION
+  pricing_mode: "",
+  currency: "TZS",
+  prices: [],
+
+  // STEP 6: MEDIA & OPTIONS
   medias: [],
   is_featured: false,
 };
@@ -481,6 +527,11 @@ const stages = [
     title: "Location",
     content: "Venue & amenities",
     icon: <EnvironmentOutlined />,
+  },
+  {
+    title: "Pricing",
+    content: "Admission fees",
+    icon: <DollarOutlined />,
   },
   {
     title: "Media",
@@ -592,6 +643,17 @@ export const EventAdd = ({ open, onClose, setIndex }) => {
               schedule_type: values.schedule_type,
               timezone: values.timezone,
 
+              pricing_mode: values.pricing_mode,
+              currency: values.currency,
+              prices:
+                values.pricing_mode === "free"
+                  ? []
+                  : values.prices.map((price, index) => ({
+                      name: price.name.trim(),
+                      amount: Number(price.amount).toFixed(2),
+                      description: (price.description || "").trim(),
+                      sort_order: index,
+                    })),
               is_featured: values.is_featured,
 
               amenities: values.amenities || [],
@@ -931,9 +993,11 @@ export const EventAdd = ({ open, onClose, setIndex }) => {
 
                 {currentStep === 3 && <LocationAmenities {...stepProps} />}
 
-                {/* STEP 5: MEDIA & OPTIONS */}
+                {/* STEP 5: PRICING & ADMISSION */}
+                {currentStep === 4 && <PricingAdmission {...stepProps} />}
 
-                {currentStep === 4 && <MediaOptions {...stepProps} />}
+                {/* STEP 6: MEDIA & OPTIONS */}
+                {currentStep === 5 && <MediaOptions {...stepProps} />}
               </div>
 
               <div className="sw-form-footer">

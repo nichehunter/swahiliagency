@@ -113,6 +113,16 @@ export default function EventDetails() {
       ),
     },
     {
+      key: "tickets",
+      label: "Pricing & Tickets",
+
+      children: (
+        <>
+          <TicketsTab dataId={dataId} />
+        </>
+      ),
+    },
+    {
       key: "location",
       label: "Location",
 
@@ -133,6 +143,16 @@ export default function EventDetails() {
       ),
     },
     {
+      key: "booking",
+      label: "Booking",
+
+      children: (
+        <>
+          <BookingTab dataId={dataId} />
+        </>
+      ),
+    },
+    {
       key: "reviews",
       label: "Reviews",
 
@@ -149,26 +169,6 @@ export default function EventDetails() {
       children: (
         <>
           <MediaTab dataId={dataId} />
-        </>
-      ),
-    },
-    {
-      key: "booking",
-      label: "Booking",
-
-      children: (
-        <>
-          <BookingTab dataId={dataId} />
-        </>
-      ),
-    },
-    {
-      key: "tickets",
-      label: "Tickets",
-
-      children: (
-        <>
-          <TicketsTab dataId={dataId} />
         </>
       ),
     },

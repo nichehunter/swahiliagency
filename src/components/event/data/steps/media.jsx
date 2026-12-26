@@ -556,6 +556,19 @@ export const MediaOptions = ({
               <strong>{(values.amenities || []).length} selected</strong>
             </div>
 
+            <div>
+              <span>Admission</span>
+              <strong>
+                {values.pricing_mode === "free"
+                  ? "Free entry"
+                  : values.pricing_mode === "general"
+                    ? `${values.currency} ${Number(values.prices?.[0]?.amount || 0).toLocaleString()}`
+                    : values.pricing_mode === "tiered"
+                      ? `${values.prices.length} pricing categories`
+                      : "Not selected"}
+              </strong>
+            </div>
+
             {/* IMAGES */}
 
             <div>

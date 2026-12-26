@@ -19,10 +19,19 @@ export const patchEvent = async (id, data) => {
 };
 
 // =========================================================
-// event patch shcedule functions
+// event patch schedule functions
 // =========================================================
 export const patchEventSchedule = async (id, data) => {
   const response = await agentApi.patch(`/event/schedule/${id}`, data);
+
+  return response.data;
+};
+
+// =========================================================
+// event patch pricing functions
+// =========================================================
+export const patchEventPricing = async (id, data) => {
+  const response = await agentApi.patch(`/event/pricing/${id}`, data);
 
   return response.data;
 };
@@ -106,6 +115,15 @@ export const loadEventFullDetails = async (id) => {
 // =========================================================
 export const loadEventSchedule = async (id) => {
   const response = await agentApi.get(`/event/schedule/${id}`);
+
+  return response.data;
+};
+
+// =========================================================
+// event pricing
+// =========================================================
+export const loadEventPricing = async (id) => {
+  const response = await agentApi.get(`/event/pricing/${id}`);
 
   return response.data;
 };

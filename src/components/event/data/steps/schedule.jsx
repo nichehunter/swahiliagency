@@ -52,6 +52,104 @@ const weekdays = [
   { label: "Sun", value: 6 },
 ];
 
+const monthOptions = Array.from({ length: 12 }, (_, i) => ({
+  value: i + 1,
+  label: dayjs().month(i).format("MMMM"),
+}));
+const positionOptions = [
+  "First",
+  "Second",
+  "Third",
+  "Fourth",
+  "Fifth",
+  "Last",
+].map((label, i) => ({ label, value: i === 5 ? -1 : i + 1 }));
+const fullWeekdays = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+].map((label, value) => ({ label, value }));
+const emptyPattern = {
+  recurrence_pattern: null,
+  recurrence_scope: "month",
+  month_day: null,
+  month_of_year: null,
+  weekday: null,
+  weekday_position: null,
+  recurrence_rule: "",
+};
+
+function previewDates(s) {
+  if (!s.starts_on || !dayjs(s.starts_on).isValid()) return [];
+  const start = dayjs(s.starts_on).startOf("day");
+  const interval = Number(s.interval ?? 1);
+  if (!Number.isInteger(interval) || interval < 1) return [];
+  const result = [];
+  const count = Math.min(5, s.occurrence_count ?? 5);
+  const end = s.ends_on ? dayjs(s.ends_on).endOf("day") : null;
+  const yearly = s.frequency === "yearly";
+  const ordinal = s.weekday_position;
+  const weekday = s.weekday;
+  for (let i = 0; i < 4800 && result.length < count; i++) {
+    let d;
+    if (s.frequency === "daily") d = start.add(i * interval, "day");
+    else if (s.frequency === "weekly") {
+      d = start.add(i, "day");
+      if (
+        Math.floor((i + ((start.day() + 6) % 7)) / 7) % interval ||
+        !s.weekdays?.includes((d.day() + 6) % 7)
+      )
+        continue;
+    } else if (yearly || s.frequency === "monthly") {
+      let a = yearly
+        ? start.startOf("year").add(i * interval, "year")
+        : start.startOf("month").add(i * interval, "month");
+      if (
+        yearly &&
+        !(
+          s.recurrence_pattern === "ordinal_weekday" &&
+          s.recurrence_scope === "year"
+        )
+      ) {
+        if (s.recurrence_pattern && !s.month_of_year) return [];
+        a = a.month((s.month_of_year ?? start.month() + 1) - 1);
+      }
+      const b = a
+        .endOf(
+          yearly &&
+            s.recurrence_pattern === "ordinal_weekday" &&
+            s.recurrence_scope === "year"
+            ? "year"
+            : "month",
+        )
+        .startOf("day");
+      if (s.recurrence_pattern === "last_day") d = b;
+      else if (s.recurrence_pattern === "ordinal_weekday") {
+        if (weekday == null || ordinal == null) return [];
+        const target = (weekday + 1) % 7;
+        d =
+          ordinal === -1
+            ? b.subtract((b.day() - target + 7) % 7, "day")
+            : a.add(((target - a.day() + 7) % 7) + 7 * (ordinal - 1), "day");
+        if (d.isAfter(b)) continue;
+      } else {
+        const day = s.recurrence_pattern ? s.month_day : start.date();
+        if (!day) return [];
+        if (day > a.daysInMonth()) continue;
+        d = a.date(day);
+      }
+    } else return [];
+    if (!d.isValid() || d.year() > 9999) break;
+    if (end && d.isAfter(end)) break;
+    if (!d.isBefore(start)) result.push(d);
+  }
+  return result;
+}
+
 const frequencyUnits = {
   daily: "day(s)",
   weekly: "week(s)",
@@ -167,11 +265,186 @@ export const EventSchedule = ({
   // =================================================
 
   const handleFrequencyChange = (value) => {
+    const advanced = ["monthly", "yearly"].includes(value);
     setFieldValue("schedule", {
       ...schedule,
+      ...emptyPattern,
       frequency: value,
       weekdays: value === "weekly" ? schedule.weekdays || [] : [],
+      ...(advanced
+        ? {
+            recurrence_pattern: "specific_day",
+            month_day: schedule.starts_on
+              ? dayjs(schedule.starts_on).date()
+              : 1,
+            month_of_year:
+              value === "yearly"
+                ? schedule.starts_on
+                  ? dayjs(schedule.starts_on).month() + 1
+                  : 1
+                : null,
+          }
+        : {}),
     });
+  };
+
+  const changePattern = (pattern, scope = "month") => {
+    setFieldValue("schedule", {
+      ...schedule,
+      ...emptyPattern,
+      weekdays: [],
+      recurrence_pattern: pattern,
+      recurrence_scope: scope,
+      month_of_year:
+        schedule.frequency === "yearly" && scope === "month"
+          ? (schedule.month_of_year ?? 1)
+          : null,
+      month_day: pattern === "specific_day" ? (schedule.month_day ?? 1) : null,
+      weekday: pattern === "ordinal_weekday" ? (schedule.weekday ?? 4) : null,
+      weekday_position:
+        pattern === "ordinal_weekday" ? (schedule.weekday_position ?? 1) : null,
+    });
+  };
+
+  const patternSelect = (field, label, options) => (
+    <div className="sw-form-field">
+      <label>
+        {label}
+        <span>*</span>
+      </label>
+      <Select
+        value={schedule[field] ?? undefined}
+        options={options}
+        placeholder={`Select ${label.toLowerCase()}`}
+        className={getFieldClass(`schedule.${field}`)}
+        classNames={{ popup: { root: "sw-form-select-dropdown" } }}
+        onChange={(value) => setFieldValue(`schedule.${field}`, value)}
+        onBlur={() => touchField(`schedule.${field}`)}
+      />
+      {renderError(`schedule.${field}`)}
+    </div>
+  );
+
+  const renderPattern = () => {
+    const yearly = schedule.frequency === "yearly";
+    const pattern = schedule.recurrence_pattern;
+    return (
+      <div className="sw-recurrence-pattern mt-3">
+        <h4>Recurrence pattern</h4>
+        <Radio.Group
+          className="sw-recurrence-options"
+          value={pattern || "legacy"}
+          onChange={(e) =>
+            changePattern(e.target.value === "legacy" ? null : e.target.value)
+          }
+        >
+          {!pattern && (
+            <Radio value="legacy">
+              Use recurrence start date (existing rule)
+            </Radio>
+          )}
+          <Radio value="specific_day">
+            Specific {yearly ? "date" : "day of month"}
+          </Radio>
+          <Radio value="ordinal_weekday">Specific weekday position</Radio>
+          <Radio value="last_day">
+            Last day of {yearly ? "selected month" : "month"}
+          </Radio>
+        </Radio.Group>
+        {renderError("schedule.recurrence_pattern")}
+        {yearly && pattern === "ordinal_weekday" && (
+          <Radio.Group
+            className="sw-recurrence-options"
+            value={schedule.recurrence_scope || "month"}
+            onChange={(e) => changePattern(pattern, e.target.value)}
+          >
+            <Radio value="month">Within a selected month</Radio>
+            <Radio value="year">Within the entire year</Radio>
+          </Radio.Group>
+        )}
+        {renderError("schedule.recurrence_scope")}
+        <div className="sw-recurrence-fields">
+          {yearly &&
+            pattern &&
+            schedule.recurrence_scope !== "year" &&
+            patternSelect("month_of_year", "Month", monthOptions)}
+          {pattern === "specific_day" &&
+            patternSelect(
+              "month_day",
+              "Day of month",
+              Array.from({ length: 31 }, (_, i) => ({
+                value: i + 1,
+                label: String(i + 1),
+              })),
+            )}
+          {pattern === "ordinal_weekday" && (
+            <>
+              {patternSelect("weekday_position", "Position", positionOptions)}
+              {patternSelect("weekday", "Weekday", fullWeekdays)}
+            </>
+          )}
+        </div>
+        <span className="sw-schedule-help">
+          Dates that do not exist in a selected period are skipped.
+        </span>
+      </div>
+    );
+  };
+
+  const renderPreview = () => {
+    const dates = previewDates(schedule);
+    const pattern = schedule.recurrence_pattern;
+    const position = positionOptions.find(
+      (o) => o.value === schedule.weekday_position,
+    )?.label;
+    const weekday = fullWeekdays.find(
+      (o) => o.value === schedule.weekday,
+    )?.label;
+    const month = monthOptions.find(
+      (o) => o.value === schedule.month_of_year,
+    )?.label;
+    const period =
+      schedule.frequency === "yearly"
+        ? schedule.recurrence_scope === "year"
+          ? "year"
+          : month || "selected month"
+        : "month";
+    const summary =
+      pattern === "ordinal_weekday"
+        ? `${position || "Selected"} ${weekday || "weekday"} of ${period}`
+        : pattern === "last_day"
+          ? `Last day of ${period}`
+          : pattern === "specific_day"
+            ? `Day ${schedule.month_day ?? "—"} of ${period}`
+            : "Based on recurrence start date and selected frequency";
+    return (
+      <div className="sw-recurrence-preview mt-3">
+        <h4>
+          <CalendarOutlined /> Schedule preview
+        </h4>
+        <p>
+          Repeat every {schedule.interval ?? 1}{" "}
+          {frequencyUnits[schedule.frequency] || "period"}. {summary}.
+        </p>
+        {dates.length ? (
+          <div className="sw-recurrence-dates">
+            {dates.map((d) => (
+              <div key={d.format("YYYY-MM-DD")}>
+                <CalendarOutlined /> {d.format("dddd, DD MMM YYYY")}
+              </div>
+            ))}
+          </div>
+        ) : (
+          <span className="sw-schedule-help">
+            No matching dates in the preview range. Check your selections.
+          </span>
+        )}
+        <span className="sw-schedule-help">
+          First matching dates from the recurrence start. Server generation is
+          authoritative.
+        </span>
+      </div>
+    );
   };
 
   const handleRecurrenceStartChange = (value) => {
@@ -464,6 +737,8 @@ export const EventSchedule = ({
         </div>
       )}
 
+      {["monthly", "yearly"].includes(schedule.frequency) && renderPattern()}
+
       {/* RECURRENCE START DATE */}
 
       <div className="row mt-3">
@@ -492,11 +767,13 @@ export const EventSchedule = ({
             {renderError("schedule.starts_on")}
 
             <span className="sw-schedule-help">
-              {schedule.frequency === "monthly"
-                ? "The day of this date determines the monthly recurrence."
-                : schedule.frequency === "yearly"
-                  ? "The month and day determine the yearly recurrence."
-                  : "The date from which the recurrence rule begins."}
+              {schedule.recurrence_pattern
+                ? "The earliest date from which matching occurrences may start."
+                : schedule.frequency === "monthly"
+                  ? "The day of this date determines the monthly recurrence."
+                  : schedule.frequency === "yearly"
+                    ? "The month and day determine the yearly recurrence."
+                    : "The date from which the recurrence rule begins."}
             </span>
           </div>
         </div>
@@ -762,6 +1039,7 @@ export const EventSchedule = ({
         </div>
       )}
 
+      {renderPreview()}
       <div className="sw-schedule-note mt-3">
         <InfoCircleOutlined />
 

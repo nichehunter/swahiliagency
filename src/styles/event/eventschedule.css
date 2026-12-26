@@ -472,3 +472,91 @@
     flex-direction: column;
   }
 }
+
+/* =========================================
+   ADVANCED RECURRENCE PATTERN
+========================================= */
+
+.sw-recurrence-pattern,
+.sw-recurrence-preview {
+  padding: 16px;
+  border: 1px solid #e6e9ef;
+  border-radius: 12px;
+  background: #fafbfc;
+}
+
+.sw-recurrence-pattern h4,
+.sw-recurrence-preview h4 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0b1736;
+  margin: 0 0 12px;
+}
+
+.sw-recurrence-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.sw-recurrence-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sw-recurrence-fields .ant-select {
+  width: 100%;
+}
+
+/* =========================================
+   RECURRENCE PREVIEW
+========================================= */
+
+.sw-recurrence-preview {
+  background: #fff8f1;
+  border-color: #ffdfbd;
+}
+
+.sw-recurrence-preview h4 .anticon,
+.sw-recurrence-dates .anticon {
+  color: #ff7a00;
+}
+
+.sw-recurrence-preview p {
+  font-size: 13px;
+  color: #0b1736;
+  margin-bottom: 10px;
+}
+
+.sw-recurrence-dates {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.sw-recurrence-dates > div {
+  background: #ffffff;
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 575px) {
+  .sw-recurrence-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .sw-recurrence-pattern,
+  .sw-recurrence-preview {
+    padding: 12px;
+  }
+}
